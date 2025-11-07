@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title></title>
+</head>
+<body>
+ 
+  <script>
+    // Créez une classe Student 
+
+    class Student {
+      constructor(name, age) {
+        this.name = name
+        this.age = age
+        this.grades = []
+      }
+
+      // addGrade(grade) pour ajouter une note au tableau des notes.
+      addGrade(note) {
+        this.grades.push(note);
+      }
+
+    // pour retourner la moyenne des notes.
+
+     getAverageGrade() {
+    let somme = 0
+    for (let i = 0; i < this.grades.length; i++) {
+      somme = somme + this.grades[i]
+    }
+    let moyenne = somme / this.grades.length
+    return moyenne;
+  }
+}
+
+//3. Créez un tableau d'étudiants avec plusieurs instances de Student.
+
+var s1 = new Student("Amine", 15);
+var s2 = new Student("ali", 15);
+var s3 = new Student("iname", 14);
+var s4 = new Student("Fatima", 25);
+let student1 = [s1,s2,s3,s4];
+
+//.4 Affichez le nom et la moyenne de chaque etudiant.
+
+student1[0].addGrade(14)
+
+student1[1].addGrade(8)
+
+student1[2].addGrade(18)
+
+student1[3].addGrade(9)
+
+
+
+
+for (let i = 0; i < student1.length; i++) {
+  let student = student1[i];
+  document.write(student.name + "   → Moyenne: "  + "  " + student.getAverageGrade()+ "  ;      " );
+}
+document.write("<br>"+"<br>")
+//5. Calculez la moyenne de tous les etudiants
+let sommeTotale = 0
+for (let i = 0; i < student1.length; i++) {
+  sommeTotale += student1[i].getAverageGrade()
+}
+let moyenneGenerale = sommeTotale / student1.length
+
+document.write("<br>Moyenne generale de tous les etudiants: " + moyenneGenerale)
+document.write("<br>"+"<br>")
+// 6. Recherchez l’étudiant dont le nom est "Amine" en utilisant la fonction find().
+
+   let etudiantAmine = student1.find(function(student) {
+  return student.name === "Amine"
+});
+
+if (etudiantAmine) {
+  document.write("<br>Etudiant trouve: " + etudiantAmine.name )
+}
+ else {
+  document.write("<br>Etudiant Amine non trouve")
+}
+document.write("<br>"+"<br>")
+
+//7. Créez un nouveau tableau contenant uniquement les étudiants ayant une note ≥ 12.
+
+let etudiantsayantunenoteplus12= []
+
+for (let i = 0; i < student1.length; i++) {
+  let student = student1[i]
+  for (let j = 0; j < student.grades.length; j++) {
+    if (student.grades[j] >= 12) {
+      etudiantsayantunenoteplus12.push(student);
+      break
+    }
+  }
+}
+
+// 8 Afficher ce tableau filtre avec toutes les infos
+document.write("<br>les infos de etudiants  :<br>")
+
+for (let i = 0; i < etudiantsayantunenoteplus12.length; i++) {
+  let s = etudiantsayantunenoteplus12[i];
+  document.write(
+    "Nom: " + s.name +
+    " , Age: " + s.age +
+    " , Notes: " + s.grades+
+    "<br>" 
+  )
+}
+document.write("<br>")
+//9. Triez les étudiants par note décroissante puis affichez-les.
+
+
+for (let i = 0; i < student1.length; i++) {
+  let s = student1[i]
+  let maxNote = s.grades[0]
+  for (let j = 1; j < s.grades.length; j++) {
+    if (s.grades[j] > maxNote) {
+      maxNote = s.grades[j]
+    }
+  }
+  s.bestNote = maxNote
+}
+
+student1.sort(function(a, b) {
+  return a.bestNote - b.bestNote
+})
+
+document.write("<br><br>Etudiants tries par note (decroissante ):<br>");
+for (let i = 0; i < student1.length; i++) {
+  let s = student1[i];
+  document.write(
+    "Nom: " + s.name +
+    ", Notes: " + s.grades +
+   "<br>"
+  )
+}
+/////////////////EX2////////////////////////////
+// 1. Créez une classe BooK
+class Book {
+  constructor(title, author, year) {
+    this.title = title
+    this.author = author
+    this.year = year
+  }
+}
+
+// 2. Créez une classe Library
+class Library {
+  constructor() {
+    this.books = []
+  }
+
+  // Ajouter un livre
+  addBook(book) {
+    this.books.push(book);
+  }
+
+  // Trouver tous les livres d'un auteur donné
+  findBooksByAuthor(author) {
+    return this.books.filter(book => book.author === author)
+  }
+
+  // Une méthode displaySummary() qui affiche tous les livres avec leur titre et auteur seulement
+
+  displaySummary() {
+    this.books.forEach(book => {
+      document.write(`Titre : ${book.title}, Auteur : ${book.author} <br>  `);
+    })
+  }
+
+  // Une méthode countBooksByAuthor(author) qui retourne le nombre de livres
+
+  countBooksByAuthor(author) {
+    return this.findBooksByAuthor(author).length;
+  }
+
+  // Une méthode getOldestBook() qui retourne le livre le plus ancien de la bibliothèque.
+getOldestBook() {
+  if (this.books.length === 0) return null
+  let old = this.books[0]
+  for (let book of this.books) { 
+    if (book.year < oldest.year) { 
+      old = book
+    }
+  }
+  return old
+}
+
+  // Supprimer un livre par son titre
+removeBook(title) {
+  for (let i = 0; i < this.books.length; i++) {
+    if (this.books[i].title === title) {
+      this.books.splice(i,1)
+      return
+    }
+  }
+}}
+//3. Ajoutez plusieurs livres dans la bibliothèque et testez la recherche par auteur
+let library = new Library()
+// Ajouter plusieurs livres
+library.addBook(new Book("For Bread Alone", "Mohamed Choukri"))
+library.addBook(new Book("The Jasmine Necklace", "Mohamed Bouazza"))
+library.addBook(new Book("Men in the Sun", "Mohamed Bennis"))
+
+library.displaySummary()
+
+const booksauter = library.findBooksByAuthor("Mohamed Choukri")
+document.write(`le Livres de auteur : `)
+booksauter.forEach(book => document.write(book.title))
+
+/////////////EX3//////////////////////////
+// 1-Classe Product
+class Product {
+    constructor(name, price, category) {
+        this.name = name
+        this.price = price
+        this.category = category
+    }
+}
+
+// 2- Classe Store
+class Store {
+    constructor() {
+        this.inventory = []
+    }
+
+    // a. Ajouter un produit
+    addProduct(product) {
+        this.inventory.push(product)
+    }
+
+    // b. Filtrer par catégorie
+    filterByCategory(category) {
+        return this.inventory.filter(p => p.category.toLowerCase() === category.toLowerCase());
+    }
+
+}
+
+
+
+  </script>
+</body>
+</html>
